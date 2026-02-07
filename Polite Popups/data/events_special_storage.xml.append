@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+    <event name="LWL_POPUP_TOGGLE_OPTIONS">
+        <text>Polite Popups
+            
+Prevents you from clicking through the first box in the first few frames it shows up.
+
+Current delay (frames): </text>
+        <choice blue="false">
+            <text id="lwl_back"/>
+            <event>
+                <loadEvent>LWL_TOGGLE_OPTIONS</loadEvent>
+            </event>
+        </choice>
+
+        <choice blue="false">
+            <text>Increase ^</text>
+            <event>
+                <metaVariable name="polite_popup_delay" op="add" value="1"/>
+                <loadEvent>LWL_POPUP_TOGGLE_OPTIONS</loadEvent>
+            </event>
+        </choice>
+        <choice req="polite_popup_delay" lvl="1" blue="false">
+            <text>Decrease v</text>
+            <event>
+                <metaVariable name="polite_popup_delay" op="add" value="-1"/>
+                <loadEvent>LWL_POPUP_TOGGLE_OPTIONS</loadEvent>
+            </event>
+        </choice>
+    </event>
+
+    <mod:findName type="event" name="LWL_TOGGLE_OPTIONS">
+        <mod-append:choice blue="false">
+            <text>Polite Popups Options</text>
+            <event load="LWL_POPUP_TOGGLE_OPTIONS" />
+        </mod-append:choice>
+    </mod:findName>

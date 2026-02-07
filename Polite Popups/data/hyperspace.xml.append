@@ -2,6 +2,6 @@
 
 <FTL>
 	<mod:findLike type="scripts">
-		<mod-append:script>data/mscp_scripts/crew_positions.lua</mod-append:script>
+		<mod-append:script>data/polite_popups_scripts/popup_locker.lua</mod-append:script>
 	</mod:findLike>
 </FTL>
