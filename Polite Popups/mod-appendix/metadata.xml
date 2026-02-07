@@ -1,0 +1,17 @@
+<metadata>
+  <title><![CDATA[ Polite Popups]]></title>
+  <threadUrl><![CDATA[https://ftlmultiverse.boards.net/thread/119/mv-5-letterbox-small-mods]]></threadUrl>
+  <author><![CDATA[ Limrix ]]></author>
+  <version><![CDATA[ 0.3 ]]></version>
+  <description>
+<![CDATA[
+Prevents you from clicking through the first box in the first few frames it shows up.  
+The Hyperspace solution for this causes delay every box, and I don't like it.
+
+Amount of delay, in frames, is configurable in the LWL toggle menu.
+This uses true frames, so it will be consistent even if your framerate is uncapped.
+
+Requires Lightweight Lua.
+]]>
+  </description>
+</metadata>
