@@ -51,7 +51,7 @@ Push-Location $ftlmanDir
 .\ftlman.exe patch `
     "Multiverse 5.5 - Assets (Patch above Data).zip" `
     "Multiverse 5.5 - Data.zip" `
-	"Brightness Particles 1.4.1.zip" `
+	"Brightness_Particles.zip" `
 	"Lightweight_Lua.zip" `
     $relativeFile
 Pop-Location

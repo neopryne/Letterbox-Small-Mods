@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FTL>
+    <text name="pp_options">Polite Popups Options</text>
+    <text name="pp_description">Polite Popups
+            
+Prevents you from clicking through the first box in the first few frames it shows up.
+
+Current delay (frames): </text>
+    <text name="pp_increase">Increase ^</text>
+    <text name="pp_decrease">Decrease v</text>
+</FTL>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FTL>
+    <text name="pp_options" language="ru">Вежливые всплывающие окна (опции)</text>
+    <text name="pp_description" language="ru">Вежливые всплывающие окна
+
+Предотвращает переход по первой ссылке в первых нескольких кадрах после её появления.
+
+Текущая задержка (кадры): </text>
+    <text name="pp_increase" language="ru">Увеличивать ^</text>
+    <text name="pp_decrease" language="ru">Снижаться v</text>
+</FTL>

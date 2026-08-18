@@ -1,6 +1,6 @@
-# More Saved Crew Positions
+# Polite Popups
 
-Adds two more sets of saved positions for crew extending left from the existing keys, with , and . saving positions, and ; and ' returning them.
-These do not persist if you quit out during a run, and must be re-applied.
+Provides a way to not get ambushed by choiceboxes mid combat while also not making menuing feel bad.  To use: go to the storage menu and configure the lwl options for this setting.
+If using this, disable the built in option that was supposed to deal with this.
 
-Requires Lightweight Lua 0.2 or higher.
+Requires Lightweight Lua 0.17 or higher.
