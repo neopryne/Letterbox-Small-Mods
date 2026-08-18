@@ -13,6 +13,7 @@ local METAVAR_NAME_CREW_POS = "selective_crew_automation"
 local REUP_PERIOD = 100 --ms.  Changing this number breaks things in unclear ways.
 local KEY_AUTOMATION_STATE = "automationState"
 local KEY_BOOST_ID = "boostId"
+local PREEMPT = true
 
 --todo lwl getSelectedCrew()
 --crewmem.extend.selfId does what I need
@@ -71,6 +72,7 @@ local function toggleAutomationCallback(operatorKey)
         selectedCrew = lwl.getSelectedCrew(lwl.SELECTED_HOVER())
     end
     toggleAutomation(selectedCrew)
+    return PREEMPT
 end
 
 lwk.registerKeyFunctionCombo(Defines.SDL_KEY_i, {lwk.CTRL}, toggleAutomationCallback)
