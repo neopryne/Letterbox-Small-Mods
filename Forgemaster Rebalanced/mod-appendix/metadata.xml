@@ -1,0 +1,85 @@
+<metadata>
+  <title><![CDATA[ Forgemaster Rebalanced ]]></title>
+  <threadUrl><![CDATA[ https://ftlmultiverse.boards.net/ ]]></threadUrl>
+  <author><![CDATA[ Limrix ]]></author>
+  <version><![CDATA[ 0.2 ]]></version>
+  <description>
+<![CDATA[
+Patch after Forgemaster.  Other order doesn't matter.
+
+Rebalances the various weapons, making bad guns viable.
+
+Nerfs:
+    Rock Plated: Cost 75->125
+
+Buffs:
+    Basilisk: Power 2->1  Too specialized to justify cost.
+    Photon Laser MK I: Radius 30->1
+    Photon Laser MK II: Radius 30->10
+    Rebel Ripper Power 2->1
+    Absolution: System damage 0->1
+    Arboreal Executioner: Power 3->2  This gun was horrid before.
+    Arboreal Revitalizer: Power 3->1  
+    TARANIS: Fire chance 50%->30%, Breach chance 50%->90%, Stun chance 50%->60%
+    Pulse Laser III: shots 4->5
+    Pulsedeep Cannon: shield pierce 0->1
+    'Eternity' Beam: length 50->1000
+    'Ebony' Pinpoint: Ion damage 2->3
+    'Hemlock' Pinpoint: Ion damage 3->4
+    'Greenheart' Pinpoint: Ion damage 4->5 --todo test these, idk how the ion tag works.
+    Omiyari: Cooldown 12s->11s
+    'Aegrotatio' Pinpoint --idek what this does, or how to balance it.
+    Project #7: Burning End: Power 2->1  
+    Project #22: Unnamed: Power 2->1
+    Imprisment Inducer: Power 2->1
+    Basilisk Beam: Power 2->1  Too specialized to justify cost.
+    Kestrel Combat Drone: Power 3->2
+    MFK Kestrel Kombat Drone: Shots 4->5
+
+
+
+As is:
+    Multiplicity: big, clunky, massive.
+    TLALOC: a fun burst laser variant
+    Decayser
+    Cerberus
+    Vesta
+    Hellflash
+    Exidia Energy Diffuser
+    Pulse Laser I
+    Pulse Laser II
+    'Earspoon' Beam
+    Ishimura Beam
+    Terra Nova
+    'Menaulion' Beam
+    'Valefor' Explosion Beam
+    'Kontos' Ion Beam
+    'Parazonium' Pinpoint
+    'Maple' Pinpoint
+    'KHEIMON' Anomaly Dispenser
+    Aetheric Flak
+    The Metal Flak line
+    Carnifex Flak (Spawn chance tooltip corrected)
+    'Hellfire' Heavy Burst Missiles
+    Chernobog
+    Debilitatum
+    Arngrim (Fixed tooltip)
+    'Ba-Pef' Mine Launcher
+    'Dirty Bomb'
+    Dragon Drone
+    Boo Womp (Somebody else name this)
+    Amber Drone
+    Crystalline Combat Drone
+    CURA Drone
+    Dazhbog Flamethrower Drone
+    Forgemaster Combat Drone
+    Ishimura Beam Drone
+    MFK Picket Teleporter Relay
+    Siren Combat Drone
+    Pro-Hull Beam Drone
+    Ultimate System Accelerator
+
+
+]]>
+  </description>
+</metadata>
