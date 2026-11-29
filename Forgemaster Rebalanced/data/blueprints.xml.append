@@ -6,14 +6,6 @@
 	<mod-append:power>1</mod-append:power>
 </mod:findName>
 
-<mod:findName type="weaponBlueprint" name="FM_LASER_PHOTON">
-	<mod-append:radius>1</mod-append:radius>
-</mod:findName>
-
-<mod:findName type="weaponBlueprint" name="FM_LASER_PHOTON_2">
-	<mod-append:radius>10</mod-append:radius>
-</mod:findName>
-
 <mod:findName type="weaponBlueprint" name="FM_LASER_HUMAN">
 	<mod-append:power>1</mod-append:power>
 </mod:findName>
@@ -24,17 +16,10 @@
 
 <mod:findName type="weaponBlueprint" name="FM_ARBOREAL_EXE">
 	<mod-append:power>2</mod-append:power>
-	--todo accuracy boost
 </mod:findName>
 
 <mod:findName type="weaponBlueprint" name="FM_ARBOREAL_REV">
 	<mod-append:power>1</mod-append:power>
-</mod:findName>
-
-<mod:findName type="weaponBlueprint" name="FM_ENERGY_DISC">
-	<mod-append:fireChance>3</mod-append:fireChance>
-	<mod-append:breachChance>9</mod-append:breachChance>
-	<mod-append:stunChance>6</mod-append:stunChance>
 </mod:findName>
 
 <mod:findName type="weaponBlueprint" name="FM_PULSE_3">
@@ -43,16 +28,63 @@
 	<mod-append:shots>5</mod-append:shots>
 </mod:findName>
 
-<mod:findName type="weaponBlueprint" name="FM_BEAM_ETERNITY">
-	<mod-append:sp>1</mod-append:sp>
+<mod:findName type="weaponBlueprint" name="FM_PULSEDEEP">
+	<mod-append:power>2</mod-append:power>
+	<mod-overwrite:descriptionOverride>A combination of Energy and Ion technology. Deals 2 bonus ion damage on a room hit. Hit crew are periodically Stunned. May start fires and breaches.
+
+			Stats:
+			Required Power: 2
+			Charge Time: 13 seconds
+
+			Shots Per Charge: 1
+
+			2x hull damage on systemless rooms.
+			2x ion damage on system rooms.
+			Base Hull Damage: 2
+			Total Crew Damage: 30
+			Ion Damage: 2
+
+
+			Fire Chance: 10%
+			Breach Chance: 10% (Adjusted: 9%)
+			Stun Chance: 100% (3 seconds long)
+
+			Buy/Sell Price: 226~/113~</mod-overwrite:descriptionOverride>
+	<mod-overwrite:tooltipOverride>Required Power: 2
+			Charge Time: 13 seconds
+
+			Shots Per Charge: 1
+
+			2x hull damage on systemless rooms.
+			2x ion damage on system rooms.
+			Base Hull Damage: 2
+			Total Crew Damage: 30
+			Ion Damage: 2
+
+
+			Fire Chance: 10%
+			Breach Chance: 10% (Adjusted: 9%)
+			Stun Chance: 100% (3 seconds long)</mod-overwrite:tooltipOverride>
 </mod:findName>
 
-<mod:findName type="weaponBlueprint" name="FM_PULSEDEEP">
+<mod:findName type="weaponBlueprint" name="FM_BEAM_ETERNITY">
 	<mod-append:length>1000</mod-append:length>
 </mod:findName>
 
+<mod:findName type="weaponBlueprint" name="FM_ENERGY_RAILBLENDER">
+		<mod-append:desc>This strange contraption can charge up to 3 shots, each firing differently electrically charged poles.
+			1 Charge: Energized (1 Hull 1 Ion)
+			2 Charges: Photonic (1 Hull 2 System)
+			3 Charges: Ultracondensed (2 Hull 3 System 1 Ion)
+		</mod-append:desc>
+</mod:findName>
+
 <mod:findName type="weaponBlueprint" name="FM_ENERGY_RAILBLENDER_PLAYER">
-	--todo explain the projectiles better if not done.
+		<mod-append:desc>This strange contraption can charge up to 3 shots, each firing differently electrically charged poles.
+			1 Charge: Energized (1 Hull 1 Ion)
+			2 Charges: Photonic (1 Hull 2 System)
+			3 Charges: Ultracondensed (2 Hull 3 System 1 Ion)
+		</mod-append:desc>
 </mod:findName>
 
 <mod:findName type="weaponBlueprint" name="FM_FOCUS_ENERGY_1">
@@ -69,7 +101,7 @@
 
 			Base Hull Damage: 2
 			Total Crew Damage: 30
-			Ion Damage: 3 (Rooms Only)
+			Ion Damage: 3
 
 			Fire Chance: 40%
 			Stun Chance: 100% (3 seconds long)
@@ -83,7 +115,7 @@
 
 			Base Hull Damage: 2
 			Total Crew Damage: 30
-			Ion Damage: 3 (Rooms Only)
+			Ion Damage: 3
 
 			Fire Chance: 40%
 			Stun Chance: 100% (3 seconds long)</mod-append:tooltipOverride>
@@ -103,7 +135,7 @@
 
 			Base Hull Damage: 3
 			Total Crew Damage: 45
-			Ion Damage: 4 (Rooms Only)
+			Ion Damage: 4
 
 			Fire Chance: 60%
 			Stun Chance: 100% (3 seconds long)
@@ -117,7 +149,7 @@
 
 			Base Hull Damage: 3
 			Total Crew Damage: 45
-			Ion Damage: 4 (Rooms Only)
+			Ion Damage: 4
 
 			Fire Chance: 60%
 			Stun Chance: 100% (3 seconds long)</mod-append:tooltipOverride>
@@ -132,12 +164,12 @@
 			Required Power: 3
 			Charge Time: 16.5 seconds
 
-			Beam Length: 1
+			Beam Length: 1i
 			Beam Speed: 1
 
 			Base Hull Damage: 4
 			Total Crew Damage: 60
-			Ion Damage: 5 (Rooms Only)
+			Ion Damage: 5
 
 			Fire Chance: 80%
 			Stun Chance: 100% (5 seconds long)
@@ -151,7 +183,7 @@
 
 			Base Hull Damage: 4
 			Total Crew Damage: 60
-			Ion Damage: 5 (Rooms Only)
+			Ion Damage: 5
 
 			Fire Chance: 80%
 			Stun Chance: 100% (5 seconds long)</mod-append:tooltipOverride>
@@ -206,7 +238,8 @@
 </mod:findName>
 
 <mod:findName type="weaponBlueprint" name="FM_MFK_KESTREL_DRONE_WEAPON">
-	<mod-append:projectiles>
+	<mod-append:radius>35</mod-append:radius>
+	<mod-overwrite:projectiles>
 		<projectile count="5" fake="false">laser_burst</projectile>
-	</mod-append:projectiles>
+	</mod-overwrite:projectiles>
 </mod:findName>
