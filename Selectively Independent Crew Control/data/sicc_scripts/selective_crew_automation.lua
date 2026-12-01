@@ -9,7 +9,7 @@ local lwsb = mods.lightweight_statboosts
 
 
 --static final vars
-local METAVAR_NAME_CREW_POS = "selective_crew_automation"
+local KEY_CREW_AUTO = "selective_crew_automation"
 local REUP_PERIOD = 100 --ms.  Changing this number breaks things in unclear ways.
 local KEY_AUTOMATION_STATE = "automationState"
 local KEY_BOOST_ID = "boostId"
@@ -30,39 +30,39 @@ automationBoost.priority = 9998
 automationBoost.realBoostId = Hyperspace.StatBoostDefinition.statBoostDefs:size()
 Hyperspace.StatBoostDefinition.statBoostDefs:push_back(automationBoost) --init requirement
 
+--selfId, boostId
+local mAutomatedCrew = {}
+local mAllCrewList = {}
+--Also nothing persists but it never did, and I think that's fine for this.
+
 local function generateCrewFilterFunction(crewmem)
     return function (crew)
         return crew.extend.selfId == crewmem.extend.selfId
     end
 end
 
---I guess I could refresh the boosts every [TIMEPERIOD] as long as the selection state is on, but man, that's so much cludgier.
---Saves the positions of your crew (if they're on your ship)  todo make it persist across closing the game.
+--Because this only applies a boost, it will never make uncontrollable crew controllable.
+local function setAutomationState(crewmem, state, toggleList)
+    print("Set automation", crewmem.blueprint:GetNameShort(), state)
+
+    if state and toggleList[crewmem.extend.selfId] == nil then
+        local boostId = lwsb.addStatBoost(Hyperspace.CrewStat.CONTROLLABLE, lwsb.TYPE_BOOLEAN, lwsb.ACTION_SET, false, generateCrewFilterFunction(crewmem))
+        toggleList[crewmem.extend.selfId] = boostId
+    elseif (not state) and toggleList[crewmem.extend.selfId] ~= nil then
+        lwsb.removeStatBoost(toggleList[crewmem.extend.selfId])
+        toggleList[crewmem.extend.selfId] = nil
+    end
+end
+
+--1 is yes, 2 is no, 0 is unset.
 local function toggleAutomation(crewMembers)
     for k, crewmem in ipairs(crewMembers) do
         --todo this doesn't actually persist anything, add stat boost persistance in my library.
-        local savedState = Hyperspace.metaVariables[METAVAR_NAME_CREW_POS..crewmem.extend.selfId..KEY_AUTOMATION_STATE]
-        
-        if (savedState == nil) then
-            --Don't toggle things that are already disabled to begin with
-            if crewmem.extend:GetDefinition().controllable == false then
-                return 0
-            end
-            --we will be turning this on, so it's false right now
-            savedState = 0
-        end
-        if savedState == 0 then
-            savedState = 1
-            local boostId = lwsb.addStatBoost(Hyperspace.CrewStat.CONTROLLABLE, lwsb.TYPE_BOOLEAN, lwsb.ACTION_SET, false, generateCrewFilterFunction(crewmem))
-            lwl.setMetavar(METAVAR_NAME_CREW_POS..crewmem.extend.selfId..KEY_BOOST_ID, boostId)
-        else
-            savedState = 0
-            lwsb.removeStatBoost(Hyperspace.metaVariables[METAVAR_NAME_CREW_POS..crewmem.extend.selfId..KEY_BOOST_ID])
-        end
-        lwl.setMetavar(METAVAR_NAME_CREW_POS..crewmem.extend.selfId..KEY_AUTOMATION_STATE, savedState)
-
+        local savedState = mAutomatedCrew[crewmem.extend.selfId] ~= nil
+        print(savedState)
+        setAutomationState(crewmem, not savedState, mAutomatedCrew)
     end
-    return #crewMembers
+    return #crewMembers --this is incorrect but doesn't matter.
 end
 
 
@@ -74,5 +74,14 @@ local function toggleAutomationCallback(operatorKey)
     toggleAutomation(selectedCrew)
     return PREEMPT
 end
-
 lwk.registerKeyFunctionCombo(Defines.SDL_KEY_i, {lwk.CTRL}, toggleAutomationCallback)
+
+local mAllCrewToggled = false
+local function toggleAllCrew(operatorKey)
+    mAllCrewToggled = not mAllCrewToggled
+    for _,crewmem in ipairs(lwl.getAllMemberCrewFromFactory(lwl.filterOwnshipTrueCrew)) do
+        setAutomationState(crewmem, mAllCrewToggled, mAllCrewList)
+    end
+    return PREEMPT
+end
+lwk.registerKeyFunctionCombo(Defines.SDL_KEY_i, {lwk.CTRL, lwk.SHIFT}, toggleAllCrew)
