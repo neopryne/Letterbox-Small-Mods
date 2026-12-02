@@ -1,0 +1,15 @@
+<metadata>
+  <title><![CDATA[ Command Queuing ]]></title>
+  <threadUrl><![CDATA[https://ftlmultiverse.boards.net/thread/119/mv-5-letterbox-small-mods]]></threadUrl>
+  <author><![CDATA[ Limrix ]]></author>
+  <version><![CDATA[ 0.1 ]]></version>
+  <description>
+<![CDATA[
+Shift clicking with a crewmember selected will now queue instructions for when they
+finish their current task. (moving, repairing, fighting, generally not busy.)
+Normal clicking with a crewmember will clear any queued instructions.
+
+Requires Lightweight Lua.
+]]>
+  </description>
+</metadata>
