@@ -2,19 +2,10 @@ local lwl = mods.lightweight_lua
 local lwk = mods.lightweight_keybinds
 
 mods.queued_commands = {}
---todo remove userdata, just use playervars.
 
---[[
-So the issue is 0=uninitialized, so I need to 1-index everything.
-]]
+
 local mCommandQueues = {}
 
-
---[[
-Need an onTick for each crew with queued actions.
-Actions only queue if they would be a valid location (room/)
-When queue pops, try to move to each tile of a room until free. pop left
-]]
 
 local function queueCommand(crewmem, room)
     if mCommandQueues[crewmem.extend.selfId] == nil then
