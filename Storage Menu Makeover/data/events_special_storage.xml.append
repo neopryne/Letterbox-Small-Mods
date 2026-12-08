@@ -298,7 +298,7 @@
 <event name="INSTALL_ARM_SCRAP">
 	<variable name="loc_internal_upgrades" op="add" val="1" />
 	<hiddenAug>UPG_ARM_SCRAP</hiddenAug>
-	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
+	<loadEvent>STORAGE_CHECK_SYSTEM</loadEvent>
 </event>
 
 <event name="STORAGE_CHECK_SYSTEM_ARM_INSTALL_MAGNET">
@@ -326,7 +326,7 @@
 <event name="INSTALL_ARM_MAGNET">
     <variable name="loc_internal_upgrades" op="add" val="1" />
 	<hiddenAug>UPG_ARM_MAGNETIC</hiddenAug>
-	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
+	<loadEvent>STORAGE_CHECK_SYSTEM</loadEvent>
 </event>
 <event name="STORAGE_CHECK_SYSTEM_ARM_INSTALL_DRONE">
 	<text>You are about to install the Drone Recovery Arm.
@@ -353,7 +353,7 @@
 <event name="INSTALL_ARM_DRONES">
 	<variable name="loc_internal_upgrades" op="add" val="1" />
 	<hiddenAug>UPG_ARM_DRONES</hiddenAug>
-	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
+	<loadEvent>STORAGE_CHECK_SYSTEM</loadEvent>
 </event>
 <event name="STORAGE_CHECK_SYSTEM_ARM_INSTALL_REPAIR">
     <text>You are about to install the Repair Arm.
@@ -384,7 +384,7 @@
 <event name="INSTALL_ARM_REPAIR">
     <variable name="loc_internal_upgrades" op="add" val="1" />
 	<hiddenAug>UPG_ARM_REPAIR</hiddenAug>
-	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
+	<loadEvent>STORAGE_CHECK_SYSTEM</loadEvent>
 </event>
 
 
