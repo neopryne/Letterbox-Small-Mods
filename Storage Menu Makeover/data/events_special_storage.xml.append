@@ -1,6 +1,274 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+
+<event name="STORAGE_CHECK_SYSTEM_TECH_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_SEALANT">
+	<text>You are about to install Breach Sealant.
+	[Effects: Automatically repairs breaches in the hull]</text>
+	<choice req="reactor_true" lvl="10" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 30~, 3{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3"/>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_SEALANT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="9" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need reactor level 10.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_BREACH_SEALANT" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_BREACH_SEALANT"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_SEALANT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_SEALANT">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_SEALANT</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_EXTINGUISHERS">
+	<text>You are about to install Fire Extinguishers.
+	[Effects: Automatically puts out fires aboard the ship]</text>
+	<choice req="reactor_true" lvl="10" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 45~, 5{, 2}]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-5" max="-5"/>
+				<item type="missiles" min="-2" max="-2"/>
+				<item type="scrap" min="-45" max="-45"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_EXTINGUISHERS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="9" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need reactor level 10.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_FIRE_EXTINGUISHERS" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_FIRE_EXTINGUISHERS"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_EXTINGUISHERS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_EXTINGUISHERS">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_EXTINGUISHERS</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_BYPASS">
+	<text>You are about to install Hard-Light Bypass.
+	[Effects: Teleportation (including bombs) and Mind Control ignore Energy Shields]</text>
+	<choice req="reactor_true" lvl="8" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 60~, 2{, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2"/>
+				<item type="drones" min="-1" max="-1"/>
+				<item type="scrap" min="-60" max="-60"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_BYPASS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="7" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need reactor level 8.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_ZOLTAN_BYPASS" hidden="true" max_group="1" blue="false">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_ZOLTAN_BYPASS"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_BYPASS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_BYPASS">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_BYPASS</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_SCRAMBLER">
+	<text>You are about to install Defense Scrambler.
+	[Effects: Disables enemy defense drones]</text>
+	<choice req="reactor_true" lvl="8" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 110~, 10|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-10" max="-10"/>
+				<item type="scrap" min="-110" max="-110"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_SCRAMBLER"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="7" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need reactor level 8.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_DEFENSE_SCRAMBLER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_DEFENSE_SCRAMBLER"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_SCRAMBLER"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_SCRAMBLER">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_SCRAMBLER</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_LIFEFORM">
+	<text>You are about to install the Lifeform Scanner upgrade.
+	[Effects: The location of enemy crew is always visible, even when sensors are down]</text>
+	<choice req="reactor_true" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 20~, 2|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2"/>
+				<item type="scrap" min="-20" max="-20"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_LIFEFORM"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="0" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need a functioning reactor.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_LIFE_SCANNER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_LIFE_SCANNER"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_LIFEFORM"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_LIFEFORM">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_LIFEFORM</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TECH_RESPIRATOR">
+	<text>You are about to install the Respirators upgrade.
+	[Effects: Crew take half damage from no oxygen]</text>
+	<choice req="reactor_true" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 60~]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="scrap" min="-60" max="-60"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_RESPIRATOR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="reactor_true" lvl="0" max_lvl="0" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need a functioning reactor.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="EX_O2_MASKS" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_O2_MASKS"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TECH_RESPIRATOR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_TECH_RESPIRATOR">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_TECH_RESPIRATOR</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TECH</loadEvent>
+</event>
+
+
+
+
 <event name="STORAGE_CHECK_SYSTEM_ARM_INSTALL_LOAD">
 	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
 </event>
@@ -118,3 +386,3652 @@
 	<hiddenAug>UPG_ARM_REPAIR</hiddenAug>
 	<loadEvent>STORAGE_CHECK_SYSTEM_ARM_INSTALL</loadEvent>
 </event>
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_ENGINES_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_ENGINES</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_ENGINE_JUMPER">
+	<text>You are about to install the Long Ranged Jump upgrade.
+	[Effects: Allows you to jump to any previously visited beacon]</text>
+	<choice req="engines" lvl="4" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 25~, 3{, 2|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3" />
+				<item type="drones" min="-2" max="-2" />
+				<item type="scrap" min="-25" max="-25" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_ENGINE_JUMPER" />
+			</choice>
+		</event>
+	</choice> 
+	<choice req="engines" lvl="1" max_lvl="3" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Engines level 4.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_FTL_JUMPER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_FTL_JUMPER" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_ENGINE_JUMPER" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_ENGINES_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_ENGINE_JUMPER">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_ENGINES_JUMPER</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_ENGINES</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_ENGINE_PERFORMANCE">
+	<text>You are about to install an engine performance upgrade.
+[Effects: Speeds up FTL Charge Rate by 30%, can be installed up to 3 times]</text>
+	<choice req="engines" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 25~, 2{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2" />
+				<item type="scrap" min="-25" max="-25" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_ENGINE_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_FTL_BOOSTER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_FTL_BOOSTER" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_ENGINE_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_ENGINES_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_ENGINE_PERFORMANCE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_ENGINES_PERFORMANCE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_ENGINES</loadEvent>
+</event>
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_SHIELDS_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_SHIELDS</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_SHIELD_ION">
+	<text>You are about to install the Ion Field upgrade.
+	[Effects: Grants 50% chance to ignore Ion damage when any system is hit]</text>
+	<choice req="SALT_ARMOR" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You already have Salt Plating which fulfills its functionality.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="shields" lvl="0" max_lvl="3" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Shields level 4.</text>
+		<event load="OPTION_INVALID" /> 
+	</choice>
+	<choice req="LIST_UPG_ION" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 50~, 1{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-1" max="-1" />
+				<item type="scrap" min="-50" max="-50" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_SHIELD_ION" />
+			</choice>
+		</event>
+	</choice> 
+	<choice req="EX_ION_ARMOR" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_ION_ARMOR" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_SHIELD_ION" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_SHIELDS_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_SHIELD_ION">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_SHIELD_ION</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_SHIELDS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_SHIELD_PERFORMANCE">
+    <text>You are about to install a shield performance upgrade.
+[Effects: Boosts Shield recharge by 17%, can be installed up to 3 times]</text>
+    <choice req="shields" lvl="1" max_group="0" blue="false" hidden="true">
+        <text>Perform the upgrade. [Cost: 40~, 3{]</text>
+        <event>
+            <text>You install the upgrade.</text>
+            <item_modify>
+                <item type="fuel" min="-3" max="-3" />
+                <item type="scrap" min="-40" max="-40" />
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_SHIELD_PERFORMANCE" />
+            </choice>
+        </event>
+    </choice>
+    <choice req="EX_SHIELD_RECHARGE" max_group="1" blue="false" hidden="true">
+        <text>Install the External Augment internally.</text>
+        <event>
+            <text>You install the upgrade.</text>
+            <remove name="EX_SHIELD_RECHARGE" />
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_SHIELD_PERFORMANCE" />
+            </choice>
+        </event>
+    </choice>
+    <choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_SYSTEM_SHIELDS_LOAD" />
+    </choice>
+</event>
+<event name="INSTALL_SHIELD_PERFORMANCE">
+    <variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_SHIELDS_PERFORMANCE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_SHIELDS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_SHIELD_STUN">
+    <text>You are about to install the Electrical Insulation upgrade.
+[Effects: Your crew are immune to stuns while in the Shield room.]</text>
+    <choice hidden="true">
+        <text>Perform the upgrade. [Cost: 20~, 2{]</text>
+        <event>
+            <text>You install the upgrade.</text>
+            <item_modify>
+                <item type="fuel" min="-2" max="-2" />
+                <item type="scrap" min="-20" max="-20" />
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_SHIELD_STUN" />
+            </choice>
+        </event>
+    </choice> 
+    <choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_SYSTEM_SHIELDS_LOAD" />
+    </choice>
+</event>
+<event name="INSTALL_SHIELD_STUN">
+    <variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_SHIELDS_STUN</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_SHIELDS</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_WEAPONS_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_WEAPONS</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_WEAPON_REPLICATOR">
+	<text>You are about to install the Explosive Replicator upgrade.
+	[Effects: 50% chance to ignore the ammo cost when shooting a missile consuming weapon]</text>
+	<choice req="LOCKED_KERNEL_REPLICATOR" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. Kernel Greenhouse already fulfills its functionality.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="weapons" lvl="5" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 50~, 9}]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="missiles" min="-9" max="-9" />
+				<item type="scrap" min="-50" max="-50" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_WEAPON_REPLICATOR" />
+			</choice>
+		</event>
+	</choice> 
+	<choice req="weapons" lvl="0" max_lvl="4" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need weapons level 5.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_EXPLOSIVE_REPLICATOR" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_EXPLOSIVE_REPLICATOR" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_WEAPON_REPLICATOR" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_WEAPONS_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_WEAPON_REPLICATOR">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_WEAPONS_REPLICATOR</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_WEAPONS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_WEAPONS_PERFORMANCE">
+	<text>You are about to install a weapons performance upgrade.
+[Effects: Weapon and Artillery fire rate is increased by 10%, can be installed up to 2 times]</text>
+	<choice req="weapons" lvl="5" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 50~, 7}]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="missiles" min="-7" max="-7" />
+				<item type="scrap" min="-50" max="-50" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_WEAPONS_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="weapons" lvl="0" max_lvl="4" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Weapons level 5.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_AUTO_COOLDOWN" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_AUTO_COOLDOWN" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_WEAPONS_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_WEAPONS_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_WEAPONS_PERFORMANCE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_WEAPONS_PERFORMANCE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_WEAPONS</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_MIND_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_MIND</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_MIND_BUFF">
+	<text>You are about to install the Cerebral Overcharge upgrade.
+	[Effects: While MC is powered, allied crew gain +15% repair and combat damage, and +50% healing speed.]</text>
+	<choice req="mind" lvl="2" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 30~, 2|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2" />
+				<item type="scrap" min="-30" max="-30" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MIND_BUFF" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="mind" lvl="0" max_lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Mind Control level 2.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_MIND_BUFF" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_MIND_BUFF" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MIND_BUFF" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_MIND_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_MIND_BUFF">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_MIND_BUFF</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_MIND</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_MIND_IMMUNITY">
+	<text>You are about to install the Tinfoil Array upgrade.
+	[Effects: Allied crew gain complete MC immunity and adjacent vision on any ship while MC is fully powered.]</text>
+	<choice req="mind" lvl="3" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 65~, 3{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3" />
+				<item type="scrap" min="-65" max="-65" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MIND_IMMUNITY" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="mind" lvl="0" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Mind Control level 3.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_MIND_IMMUNITY" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_MIND_IMMUNITY" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MIND_IMMUNITY" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_MIND_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_MIND_IMMUNITY">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_MIND_IMMUNITY</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_MIND</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_HACKING_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_HACKING</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_HACK_JAMMER">
+	<text>You are about to install the FTL Jammer upgrade.
+	[Effects: Doubles enemy FTL charge time]</text>
+	<choice req="hacking" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 30~, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-1" max="-1" />
+				<item type="scrap" min="-30" max="-30" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_HACK_JAMMER" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_FTL_JAMMER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_FTL_JAMMER" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_HACK_JAMMER" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_HACKING_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_HACK_JAMMER">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_HACK_JAMMER</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_HACKING</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_HACK_STUN">
+	<text>You are about to install the Neural Disruptor upgrade.
+	[Effects: Crew are stunned in the hacked room for the duration of the hacking pulse]</text>
+	<choice req="hacking" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 35~, 2|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2" />
+				<item type="scrap" min="-35" max="-35" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_HACK_STUN" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_HACKING_STUN" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_HACKING_STUN" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_HACK_STUN" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_HACKING_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_HACK_STUN">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_HACK_STUN</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_HACKING</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_BATTERY_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_BATTERY</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_BATTERY_PERFORMANCE">
+	<text>You are about to install a battery performance upgrade.
+	[Effects: Battery cooldown is reduced by 80%]</text>
+	<choice req="battery" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 35~, 2{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2" />
+				<item type="scrap" min="-35" max="-35" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_BATTERY_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_BATTERY_BOOSTER" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_BATTERY_BOOSTER" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_BATTERY_PERFORMANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_BATTERY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_BATTERY_PERFORMANCE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_BATTERY_BOOSTER</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_BATTERY</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_BATTERY_GENERATOR">
+	<text>You are about to install the Emergency Generator upgrade.
+	[Effects: Allows you to ignore the power and fuel costs of combat augments.]</text>
+	<choice req="battery" lvl="2" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 55~, 7{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-7" max="-7" />
+				<item type="scrap" min="-55" max="-55" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_BATTERY_GENERATOR" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="battery" lvl="1" max_lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Backup Battery level 2.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_BATTERY_GENERATOR" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_BATTERY_GENERATOR" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_BATTERY_GENERATOR" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_BATTERY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_BATTERY_GENERATOR">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_BATTERY_GENERATOR</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_BATTERY</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_PILOT_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_PILOT</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_PILOT_REPAIR">
+	<text>You are about to install the Logistical Assistant upgrade.
+	[Effects: Manual repairs made to Piloting are 4x faster.]</text>
+	<choice req="pilot" lvl="3" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 25~, 2|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2" />
+				<item type="scrap" min="-25" max="-25" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_PILOT_REPAIR" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Piloting level 3.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="pilot" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_PILOT_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_PILOT_REPAIR">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_PILOT_REPAIR</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_PILOT</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_PILOT_REROUTE">
+	<text>You are about to install the Expanded Circuitry upgrade.
+	[Effects: Crew and drones which provide bonus power will power Engines while in Piloting.]</text>
+	<choice req="pilot" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 15~, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-1" max="-1"/>
+				<item type="scrap" min="-15" max="-15"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_PILOT_REROUTE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_PILOT_REROUTE" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_PILOT_REROUTE"/>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_PILOT_REROUTE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_PILOT_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_PILOT_REROUTE">
+	<variable name="loc_internal_upgrades" op="add" val="1"/>
+	<hiddenAug>UPG_PILOT_REROUTE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_PILOT</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_DOORS_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_DOORS</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_DOOR_NOPHASE">
+	<text>You are about to install the Emancipation Grills.
+	[Effects: Enemy crew of any kind can no longer phase through doors or use short-range teleporters on your own ship.]</text>
+	<choice max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 35~, 2{, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2" />
+				<item type="drones" min="-1" max="-1" />
+				<item type="scrap" min="-35" max="-35" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_DOOR_NOPHASE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_DOORS_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_DOOR_NOPHASE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_DOOR_NOPHASE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_DOORS</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_DRONES_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_DRONES</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_DRONE_SPEED">
+	<text>You are about to install the Drone Booster upgrade.
+	[Effects: Your crew drones gain doubled movement and a 50% boost to combat/sabotage damage, repair/extinguishing speed, and a 20% boost to crew healing wherever applicable.]</text>
+	<choice req="drones" lvl="3" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 30~, 1{, 5|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30" />
+				<item type="drones" min="-5" max="-5" />
+				<item type="fuel" min="-1" max="-1" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_DRONE_SPEED" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="drones" lvl="1" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Drone Control level 3.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_DRONE_SPEED" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_DRONE_SPEED" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_DRONE_SPEED" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_DRONES_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_DRONE_SPEED">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_DRONE_SPEED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_DRONES</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_TELEPORTER_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_TELEPORTER</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_TELEPORTER_LEVEL4">
+	<text>You are about to upgrade the Teleporter to level 4.
+	[Effects: Instant Cooldown, is not compatible with Reconstructive Teleporter]</text>
+	<choice req="UPG_TELEPORTER_HEAL" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 90~, 5|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<upgrade amount="1" system="teleporter" />
+			<item_modify>
+				<item type="drones" min="-5" max="-5" />
+				<item type="scrap" min="-90" max="-90" />
+			</item_modify>
+			<choice>
+				<text>Continue...</text>
+				<event load="STORAGE_CHECK_SYSTEM_TELEPORTER_LOAD" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="UPG_TELEPORTER_HEAL" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with Reconstructive Teleporter.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TELEPORTER_LOAD" />
+	</choice>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_TELEPORTER_HEAL">
+	<text>You are about to install the Reconstructive Teleporter.
+[Effects: Crew are healed to full every time they teleport, is not compatible with Teleporter level 4]</text>
+	<choice req="teleporter" lvl="2" max_lvl="3" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 70~, 3{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3" />
+				<item type="scrap" min="-70" max="-70" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TELEPORTER_HEAL" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="teleporter" lvl="1" max_lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need Teleporter level 2.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="teleporter" lvl="4" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with level 4 Teleporter.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_TELEPORT_HEAL" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_TELEPORT_HEAL" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_TELEPORTER_HEAL" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_TELEPORTER_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_TELEPORTER_HEAL">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_TELEPORTER_HEAL</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_TELEPORTER</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_CLOAK_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_CLOAK</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_CLOAK_LEVEL3">
+	<text>You are about to upgrade the cloaking to level 3.
+	[Effects: 15 second cloak, is not compatible with Shadow Weaponry]</text>
+	<choice req="UPG_CLOAK_FIRE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 65~, 3{, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<upgrade amount="1" system="cloaking" />
+			<item_modify>
+				<item type="fuel" min="-3" max="-3" />
+				<item type="drones" min="-1" max="-1" />
+				<item type="scrap" min="-65" max="-65" />
+			</item_modify>
+			<choice>
+				<text>Continue...</text>
+				<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="UPG_CLOAK_FIRE" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with Shadow Weaponry.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+	</choice>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_CLOAK_LEVEL4">
+	<text>You are about to upgrade the cloaking to level 4.
+	[Effects: 20 second cloak, is not compatible with Shadow Weaponry]</text>
+	<choice req="UPG_CLOAK_FIRE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 80~, 5{, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<upgrade amount="1" system="cloaking" />
+			<item_modify>
+				<item type="fuel" min="-5" max="-5" />
+				<item type="drones" min="-1" max="-1" />
+				<item type="scrap" min="-80" max="-80" />
+			</item_modify>
+			<choice>
+				<text>Continue...</text>
+				<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="UPG_CLOAK_FIRE" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with Shadow Weaponry.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+	</choice>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_CLOAK_LEVEL5">
+	<text>You are about to upgrade the cloaking to level 5.
+	[Effects: 25 second cloak, is not compatible with Shadow Weaponry]</text>
+	<choice req="UPG_CLOAK_FIRE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 115~, 5{, 1|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<upgrade amount="1" system="cloaking" />
+			<item_modify>
+				<item type="fuel" min="-5" max="-5" />
+				<item type="drones" min="-1" max="-1" />
+				<item type="scrap" min="-115" max="-115" />
+			</item_modify>
+			<choice>
+				<text>Continue...</text>
+				<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="UPG_CLOAK_FIRE" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with Shadow Weaponry.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+	</choice>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_CLOAK_FIRE">
+	<text>You are about to install the Shadow Weaponry upgrade.
+	[Effects: Firing the weapons does not disrupt the cloaking duration, is not compatible with Cloaking lvl 3]</text>
+	<choice req="cloaking" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 55~, 4}, 2{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="missiles" min="-4" max="-4" />
+				<item type="fuel" min="-2" max="-2" />
+				<item type="scrap" min="-55" max="-55" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_CLOAK_FIRE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="cloaking" lvl="3" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable: not compatible with Cloaking Level 3.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_CLOAK_FIRE" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_CLOAK_FIRE" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_CLOAK_FIRE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_CLOAK_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_CLOAK_FIRE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_CLOAK_FIRE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_CLOAK</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_MEDBAY_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_MEDBAY</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_MEDBAY_NANO">
+	<text>You are about to install Med-bot Dispersal.
+	[Effects: While Medbay is powered, crew will heal anywhere on the ship at 25% speed of your current Medbay level.]</text>
+	<choice req="LOCKED_REGEN_GAS" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. Expeditive Gas already fulfills its functionality.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="PECULIAR_GAS" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. Expeditive Gas already fulfills its functionality.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="medbay" lvl="1" max_lvl="3" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 50~, 3|]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="drones" min="-3" max="-3" />
+				<item type="scrap" min="-50" max="-50" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_NANO" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_MEDBAY_NANO" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_MEDBAY_NANO" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_NANO" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_MEDBAY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_MEDBAY_NANO">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_MEDBAY_NANO</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_MEDBAY</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_MEDBAY_SPEED">
+	<text>You are about to install Medical Stimulants.
+	[Effects: While Medbay is powered, crew gain an extra 25% movement speed for each powered level of Medbay]</text>
+	<choice req="medbay" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 25~, 2{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2" />
+				<item type="scrap" min="-25" max="-25" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_SPEED" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_MEDBAY_SPEED" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_MEDBAY_SPEED" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_SPEED" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_MEDBAY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_MEDBAY_SPEED">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_MEDBAY_SPEED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_MEDBAY</loadEvent>
+</event>
+<event name="STORAGE_CHECK_SYSTEM_MEDBAY_RESISTANCE">
+	<text>You are about to install Safety Blankets.
+	[Effects: Your crew are immune to fires and suffocation damage while in the Medbay.]</text>
+	<choice req="medbay" lvl="1" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 20~]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="scrap" min="-20" max="-20" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_RESISTANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="EX_MEDBAY_RESISTANCE" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_MEDBAY_RESISTANCE" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_MEDBAY_RESISTANCE" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_MEDBAY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_MEDBAY_RESISTANCE">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_MEDBAY_RESISTANCE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_MEDBAY</loadEvent>
+</event>
+
+
+
+
+
+
+
+
+<event name="STORAGE_CHECK_SYSTEM_CLONEBAY_LOAD">
+	<loadEvent>STORAGE_CHECK_SYSTEM_CLONEBAY</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_SYSTEM_CLONEBAY_DNA">
+	<text>You are about to install Backup DNA Banks.
+[Effects: Your crew is safe in clone storage even if the system is off, hacked, or broken.]</text>
+	<choice req="clonebay" lvl="2" max_group="0" blue="false" hidden="true">
+		<text>Perform the upgrade. [Cost: 45~, 3{]</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3" />
+				<item type="scrap" min="-45" max="-45" />
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_CLONEBAY_DNA" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="clonebay" lvl="1" max_lvl="1" max_group="0" blue="false" hidden="true">
+		<text>This upgrade is unavailable. You need a level 2 Clone Bay.</text>
+		<event load="OPTION_INVALID" />
+	</choice>
+	<choice req="EX_BACKUP_DNA" max_group="1" blue="false" hidden="true">
+		<text>Install the External Augment internally.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<remove name="EX_BACKUP_DNA" />
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_CLONEBAY_DNA" />
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="2" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_SYSTEM_CLONEBAY_LOAD" />
+	</choice>
+</event>
+<event name="INSTALL_CLONEBAY_DNA">
+	<variable name="loc_internal_upgrades" op="add" val="1" />
+	<hiddenAug>UPG_CLONEBAY_DNA</hiddenAug>
+	<loadEvent>STORAGE_CHECK_SYSTEM_CLONEBAY</loadEvent>
+</event>
+
+
+
+
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+<!--Internal Upgrades-->
+
+
+
+<!--Lab-->
+<!--Lab-->
+<!--Lab-->
+<!--Lab-->
+<!--Lab-->
+<!--Lab-->
+
+
+<event name="STORAGE_CHECK_LAB_UPGRADE">
+	<text>Upgrading the lab will allow you to access secondary upgrades for crew, which apply buffs to specific subtypes of crew.
+	With level 3 Medbay, you can install the upgrade for free.</text>
+	<choice req="medbay" lvl="3" blue="true" hidden="true">
+		<text>(Adv. Medbay) Install the upgrade for free.</text>
+		<event load="UPGRADE_LAB"/>
+	</choice>
+	<choice req="medbay" lvl="0" max_lvl="2" blue="false">
+		<text>Upgrade the lab.</text>
+		<event>
+			<text>You install the upgrade.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2"/>
+				<item type="drones" min="-2" max="-2"/>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="UPGRADE_LAB"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="unique_alkali" max_group="0" blue="true" hidden="true">
+		<text>(Alkali) Upgrade the lab for free.</text>
+		<event load="UPGRADE_LAB"/>
+	</choice>
+	<choice req="pilot" lvl="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LOAD"/>
+	</choice>
+</event>
+<event name="UPGRADE_LAB">
+	<hiddenAug>LAB_UPGRADE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB</loadEvent>
+</event>
+
+
+
+
+
+<event name="STORAGE_CHECK_LAB_HUMAN_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+
+
+<event name="STORAGE_CHECK_LAB_HUMAN_DIVERSIFICATION">
+	<text>You are about to install the Diversification modification.
+	[Effects: +12% buff to movement speed, combat damage, repair speed, and health]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Human crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_HUMAN_DIVERSIFICATION"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_HUMAN_DIVERSIFICATION">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_HUMAN_DIVERSE</hiddenAug>
+	<hiddenAug>LAB_HUMAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_HUMAN_TEAMWORK">
+	<text>You are about to install the Teamwork Neurons modification.
+	[Effects: Gain a stacking 15% buff to combat damage and repair speed for each other allied human in the same room]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Human crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_HUMAN_TEAMWORK"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_HUMAN_TEAMWORK">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_HUMAN_TEAMWORK</hiddenAug>
+	<hiddenAug>LAB_HUMAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_HUMAN_INTUITION">
+    <text>You are about to install the Natural Intuition modification.
+[Effects: New human crew will always have level 2 in all skills]
+    
+[Warning: After installing this, you will not be able to install any more primary upgrades for Human crew. You will not be able to deactivate this mod either.]</text>
+    <choice hidden="true">
+        <text>Install the modification. [Cost: 6{]</text>
+        <event>
+            <text>You install the modification.</text>
+            <item_modify>
+                <item type="fuel" min="-6" max="-6"/>
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_LAB_HUMAN_INTUITION"/>
+            </choice>
+        </event>
+    </choice>
+    <choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+    </choice>
+</event>
+<event name="INSTALL_LAB_HUMAN_INTUITION">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_HUMAN_INTUITION</hiddenAug>
+	<hiddenAug>LAB_HUMAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_HUMAN_BASIC_SACRIFICE">
+	<text>You are about to install the Martyrdom Instincts modification.
+	[Effects: Your regular humans are prioritized first in crew loss events]
+	
+	[Warning: This will affect regular Human Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 30~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_HUMAN_BASIC_SACRIFICE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_HUMAN_BASIC_SACRIFICE">
+    <hiddenAug>LAB_HUMAN_BASIC_SACRIFICE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MEDIC_OATH">
+	<text>You are about to install the Hippocratic Oath modification.
+	[Effects: Your medics ignore enemy crew, opting instead to repair or sabotage in their presence, and give a protective aura to allied crew (including themselves) in the same room that grants them 95% resistance to stuns and fire/suffocation hazards]
+	
+	[Warning: This will affect Medic Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 35~, 1}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="missiles" min="-1" max="-1"/>
+				<item type="scrap" min="-35" max="-35"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MEDIC_OATH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MEDIC_OATH">
+    <hiddenAug>LAB_MEDIC_OATH</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ENGINEER_DRONES">
+	<text>You are about to install the Field Training modification.
+	[Effects: Your engineers lose their repair bonus but heal your crew drones at 6hp/s and buff their combat damage and repair speed by 15%]
+	
+	[Warning: This will affect Engineer Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ENGINEER_DRONES"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_HUMAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ENGINEER_DRONES">
+	<hiddenAug>LAB_ENGINEER_DRONES</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_HUMAN</loadEvent>
+</event>
+
+
+
+
+
+<event name="STORAGE_CHECK_LAB_ENGI_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ENGI_COMBAT">
+	<text>You are about to install the Combat Systems modification.
+	[Effects: Combat damage is increased to default value (x1.0), Max Health is increased by 10, repair speed is decreased by 25%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Engi crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ENGI_COMBAT" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 15~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-3" max="-3"/>
+				<item type="scrap" min="-15" max="-15"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ENGI_COMBAT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ENGI_COMBAT" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ENGI_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ENGI_COMBAT">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ENGI_COMBAT</hiddenAug>
+	<hiddenAug>LAB_ENGI_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ENGI_EFFICIENCY">
+	<text>You are about to install the Nanite Efficiency modification.
+	[Effects: Repair speed is increased by 15%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Engi crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 20~, 1{, 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-1" max="-1"/>
+				<item type="drones" min="-2" max="-2"/>
+				<item type="scrap" min="-20" max="-20"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ENGI_EFFICIENCY"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ENGI_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ENGI_EFFICIENCY">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ENGI_EFFICIENCY</hiddenAug>
+	<hiddenAug>LAB_ENGI_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ENGI_ADAPT">
+	<text>You are about to install the Environmental Adaptation modification.
+[Effects: Grants full suffocation immunity]
+	
+[Warning: After installing this, you will not be able to install any more primary upgrades for Engi crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ENGI_ADAPT" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 2{, 5|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2"/>
+				<item type="drones" min="-5" max="-5"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ENGI_ADAPT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ENGI_ADAPT" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ENGI_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ENGI_ADAPT">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ENGI_ADAPT</hiddenAug>
+	<hiddenAug>LAB_ENGI_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SEPARATIST_HEAL">
+	<text>You are about to install the Unified Colonies modification.
+	[Effects: Separatists can heal at normal speed while in their nano-mode, but lose the ability to phase through doors]
+	
+	[Warning: This will affect Separatist Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2"/>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SEPARATIST_HEAL"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ENGI_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SEPARATIST_HEAL">
+	<hiddenAug>LAB_SEPARATIST_HEAL</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_DEFENDER_REPAIRS">
+	<text>You are about to install the Priority Reallocation modification.
+	[Effects: Defenders no longer fight enemy crew, opting instead to repair or sabotage while hostiles are in the room]
+	
+	[Warning: This will affect Defender Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 55~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-55" max="-55"/>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_DEFENDER_REPAIRS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ENGI_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_DEFENDER_REPAIRS">
+	<hiddenAug>LAB_DEFENDER_REPAIRS</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ENGI</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_ZOLTAN_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_ZOLTAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ZOLTAN_OVERCLOCK">
+	<text>You are about to install the Overclocking modification.
+	[Effects: -40% Max Health, but passive bonus power is doubled]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Zoltan crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ZOLTAN_OVERCLOCK" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 35~, 6{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-6" max="-6"/>
+				<item type="scrap" min="-35" max="-35"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ZOLTAN_OVERCLOCK"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ZOLTAN_OVERCLOCK" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ZOLTAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ZOLTAN_OVERCLOCK">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ZOLTAN_OVERCLOCK</hiddenAug>
+	<hiddenAug>LAB_ZOLTAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ZOLTAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ZOLTAN_SHIELD">
+	<text>You are about to install the Hard-Light Shielding modification.
+	[Effects: Shield themselves and other allied crew or drones in the room, making them take half damage from crew combat, but ignore enemy crew, opting instead to repair or sabotage in their presence]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Zoltan crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 40~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3"/>
+				<item type="scrap" min="-40" max="-40"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ZOLTAN_SHIELD"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ZOLTAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ZOLTAN_SHIELD">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ZOLTAN_SHIELD</hiddenAug>
+	<hiddenAug>LAB_ZOLTAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ZOLTAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ZOLTAN_EMITTER">
+	<text>You are about to install the Emitter Calibration modification.
+	[Effects: Recover 2.5hp/s if unharmed for 5 seconds, but no longer heal from other residual healing sources]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Zoltan crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 15~, 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-2" max="-2"/>
+				<item type="scrap" min="-15" max="-15"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ZOLTAN_EMITTER"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ZOLTAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ZOLTAN_EMITTER">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ZOLTAN_EMITTER</hiddenAug>
+	<hiddenAug>LAB_ZOLTAN_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ZOLTAN</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MONK_COMBAT">
+	<text>You are about to install the Spiritual Abandonment modification.
+	[Effects: Your monks can fight, but only at half damage. Supercedes Hard-Light Shielding.]
+	
+	[Warning: This will affect Monk Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 3}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="missiles" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MONK_COMBAT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ZOLTAN_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MONK_COMBAT">
+	<hiddenAug>LAB_MONK_COMBAT</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ZOLTAN</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_ORCHID_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ORCHID_THORNS">
+	<text>You are about to install the Thorns modification.
+	[Effects: +30% ranged damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Orchid crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ORCHID_THORNS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ORCHID_THORNS">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ORCHID_THORNS</hiddenAug>
+	<hiddenAug>LAB_ORCHID_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ORCHID_PETRIFIED">
+	<text>You are about to install the Petrified Wood modification.
+	[Effects: Remove fire damage penalty in exchange for -10 Max Health]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Orchid crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ORCHID_PETRIFIED"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ORCHID_PETRIFIED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ORCHID_PETRIFIED</hiddenAug>
+	<hiddenAug>LAB_ORCHID_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ORCHID_TOTIPOTENCY">
+	<text>You are about to install the Totipotency modification.
+	[Effects: +15% fire vulnerability, but regenerate 3hp/s if unharmed for 4 seconds]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Orchid crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 5{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-5" max="-5"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ORCHID_TOTIPOTENCY"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ORCHID_TOTIPOTENCY">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ORCHID_TOTIPOTENCY</hiddenAug>
+	<hiddenAug>LAB_ORCHID_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ORCHID_DEPRESSURIZED">
+	<text>You are about to install the Anaerobic Synthesis modification.
+	[Effects: Orchids provide increased oxygen on ships without Life Support]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Orchid crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ORCHID_DEPRESSURIZED" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 10~, 2{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-10" max="-10"/>
+				<item type="fuel" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ORCHID_DEPRESSURIZED"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ORCHID_DEPRESSURIZED" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ORCHID_DEPRESSURIZED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ORCHID_DEPRESSURIZED</hiddenAug>
+	<hiddenAug>LAB_ORCHID_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_CARETAKER_HAZARD">
+	<text>You are about to install the Calming Spores modification.
+	[Effects: Caretakers provide complete fire and stun immunity to all allies in the room including themselves, but no longer generate oxygen]
+	
+	[Warning: This will affect Caretaker Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 40~, 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="drones" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_CARETAKER_HAZARD"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_CARETAKER_HAZARD">
+	<hiddenAug>LAB_CARETAKER_HAZARD</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_VAMPWEED_HEAL">
+	<text>You are about to install the Decomposers modification.
+	[Effects: Vampweeds prevent all other non-Vampweed crew in the room (friend or foe) from healing]
+	
+	[Warning: This will affect Vampweed Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 4{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-4" max="-4"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_VAMPWEED_HEAL"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_lvl="2" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ORCHID_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_VAMPWEED_HEAL">
+	<hiddenAug>LAB_VAMPWEED_HEAL</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ORCHID</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_MANTIS_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MANTIS_MELEE">
+	<text>You are about to install the Selective Killing modification.
+	[Effects: Grants an extra 60% damage in melee combat, but lose 50% ranged damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Mantis crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 35~, 1{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+				<item type="fuel" min="-1" max="-1"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MANTIS_MELEE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MANTIS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MANTIS_MELEE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MANTIS_MELEE</hiddenAug>
+	<hiddenAug>LAB_MANTIS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MANTIS_FIRE">
+	<text>You are about to install the Fireflies modification.
+	[Effects: Grants 75% fire resistance and +20% sabotage speed; Suzerains and Bishops will take default fire damage (x1.0) during their ability]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Mantis crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_MANTIS_FIRE" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 40~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MANTIS_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_MANTIS_FIRE" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MANTIS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MANTIS_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MANTIS_FIRE</hiddenAug>
+	<hiddenAug>LAB_MANTIS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MANTIS_SPEED">
+    <text>You are about to install the Observational Learning modification.
+[Effects: Repair at x0.8 speed when another non-Mantis is in the room.]
+    
+[Warning: After installing this, you will not be able to install any more primary upgrades for Mantis crew. You will not be able to deactivate this mod either.]</text>
+    <choice hidden="true">
+        <text>Install the modification. [Cost: 4{]</text>
+        <event>
+            <text>You install the modification.</text>
+            <item_modify>
+                <item type="fuel" min="-4" max="-4"/>
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_LAB_MANTIS_SPEED"/>
+            </choice>
+        </event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MANTIS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MANTIS_SPEED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MANTIS_SPEED</hiddenAug>
+	<hiddenAug>LAB_MANTIS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_HIVE_SLASH">
+	<text>You are about to install the Claw Slash modification.
+	[Effects: Regular Mantis gain a slash ability (2 charges per jump) that does 15 damage to all enemy crew in the room]
+	
+	[Warning: This will affect standard Mantis only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 30~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_HIVE_SLASH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MANTIS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_HIVE_SLASH">
+	<hiddenAug>LAB_HIVE_SLASH</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SUZERAIN_SLAVES">
+	<text>You are about to install the Slave Masters modification.
+	[Effects: Engi repair speed is doubled for each Suzerain or Bishop in the room]
+	
+	[Warning: This will affect Suzerain and Bishop Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="SLAVE_MASTER_CHECK" lvl="2" max_lvl="2" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 30~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-3" max="-3"/>
+				<item type="scrap" min="-30" max="-30"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SUZERAIN_SLAVES"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="SLAVE_MASTER_CHECK" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="SLAVE_MASTER_CHECK" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="SLAVE_MASTER_CHECK" lvl="3" blue="false" max_group="0" hidden="true" >
+		<text>You cannot install this lab modification, as you still have the external version and need a lab upgrade.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MANTIS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SUZERAIN_SLAVES">
+	<hiddenAug>LAB_SUZERAIN_SLAVES</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MANTIS</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_ROCK_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_ROCK</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ROCK_DOORS">
+	<text>You are about to install the Titan Fists modification.
+	[Effects: Smash doors three times as fast and cause drones to receive double damage when attacking them]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Rock crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~, 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="drones" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ROCK_DOORS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ROCK_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ROCK_DOORS">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ROCK_DOORS</hiddenAug>
+	<hiddenAug>LAB_ROCK_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ROCK</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ROCK_SKIN">
+	<text>You are about to install the Obsidian Skin modification.
+	[Effects: Grants +33% Max Health, but reduces movement speed by 40%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Rock crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ROCK_SKIN" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 50~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-50" max="-50"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ROCK_SKIN"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ROCK_SKIN" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ROCK_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ROCK_SKIN">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ROCK_SKIN</hiddenAug>
+	<hiddenAug>LAB_ROCK_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ROCK</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ROCK_SPEED">
+	<text>You are about to install the Crumbling Exterior modification.
+	[Effects: Grants +75% movement speed, but reduces Max Health by 12%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Rock crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ROCK_SPEED"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ROCK_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ROCK_SPEED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ROCK_SPEED</hiddenAug>
+	<hiddenAug>LAB_ROCK_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ROCK</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_CULTIST_MIND">
+	<text>You are about to install the Unbreaking Faith modification.
+	[Effects: Cultists gain complete stun and mind control immunity, as well as providing stun immunity to all other Rocks in the room]
+	
+	[Warning: This will affect Cultist Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="CULTIST_MIND_CHECK" lvl="2" max_lvl="2" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 40~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_CULTIST_MIND"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="CULTIST_MIND_CHECK" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="CULTIST_MIND_CHECK" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="CULTIST_MIND_CHECK" lvl="3" blue="false" max_group="0" hidden="true" >
+		<text>You cannot install this lab modification, as you still have the external version and need a lab upgrade.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ROCK_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_CULTIST_MIND">
+	<hiddenAug>LAB_CULTIST_MIND</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ROCK</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_CRYSTAL_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_CRYSTAL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_CRYSTAL_SUFFOCATION">
+	<text>You are about to install the Crystallized Hydrogen modification.
+	[Effects: Grants full suffocation immunity]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Crystal crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_CRYSTAL_SUFFOCATION" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 45~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-45" max="-45"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_CRYSTAL_SUFFOCATION"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_CRYSTAL_SUFFOCATION" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_CRYSTAL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_CRYSTAL_SUFFOCATION">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_CRYSTAL_SUFFOCATION</hiddenAug>
+	<hiddenAug>LAB_CRYSTAL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_CRYSTAL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_CRYSTAL_SABOTAGE">
+	<text>You are about to install the Hardened Crystals modification.
+	[Effects: Grants +75% sabotage speed, but lose 50% movement speed]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Crystal crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 40~, 3}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="missiles" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_CRYSTAL_SABOTAGE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_CRYSTAL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_CRYSTAL_SABOTAGE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_CRYSTAL_SABOTAGE</hiddenAug>
+	<hiddenAug>LAB_CRYSTAL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_CRYSTAL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_CRYSTAL_FIRE">
+	<text>You are about to install the Geodification modification.
+	[Effects: Gain 85% fire resistance, but lose suffocation resistance]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Crystal crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~, 2{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+				<item type="fuel" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_CRYSTAL_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_CRYSTAL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_CRYSTAL_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_CRYSTAL_FIRE</hiddenAug>
+	<hiddenAug>LAB_CRYSTAL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_CRYSTAL</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_SLUG_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_SLUG</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SLUG_STUN">
+	<text>You are about to install the Neuron Pathing modification.
+	[Effects: Grants 75% stun resistance and eliminates skill loss from cloning]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Slug crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SLUG_STUN"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SLUG_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SLUG_STUN">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SLUG_STUN</hiddenAug>
+	<hiddenAug>LAB_SLUG_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SLUG</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SLUG_BUFF">
+	<text>You are about to install the Neural Redirection modification.
+	[Effects: Trade the ability to sense crew on the other ship to gain a 25% boost to combat damage, sabotage and repair speed.]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Slug crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~, 1|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+				<item type="drones" min="-1" max="-1"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SLUG_BUFF"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SLUG_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SLUG_BUFF">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SLUG_BUFF</hiddenAug>
+	<hiddenAug>LAB_SLUG_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SLUG</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SLUG_MIND">
+	<text>You are about to install the Telepathic Synergies modification.
+	[Effects: Allied crew in the same room as your Slug crew gain Mind Control immunity; enemy crew in the same room lose their immunity if they had it]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Slug crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SLUG_MIND"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SLUG_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SLUG_MIND">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SLUG_MIND</hiddenAug>
+	<hiddenAug>LAB_SLUG_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SLUG</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_SHELL_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SHELL_SUFFOCATION">
+	<text>You are about to install the Anatomical Gyroscopes modification.
+	[Effects: Removes suffocation damage penalty but lose 25% movement speed]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Shell crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 35~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SHELL_SUFFOCATION"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SHELL_SUFFOCATION">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SHELL_SUFFOCATION</hiddenAug>
+	<hiddenAug>LAB_SHELL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SHELL_TELEPATHY">
+    <text>You are about to install the Evolutionary Rebranching modification.
+[Effects: Inherit the telepathic abilities of Slugs]
+    
+[Warning: After installing this, you will not be able to install any more primary upgrades for Shell crew. You will not be able to deactivate this mod either.]</text>
+    <choice hidden="true">
+        <text>Install the modification. [Cost: 30~]</text>
+        <event>
+            <text>You install the modification.</text>
+            <item_modify>
+                <item type="scrap" min="-30" max="-30"/>
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_LAB_SHELL_TELEPATHY"/>
+            </choice>
+        </event>
+    </choice>
+    <choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+    </choice>
+</event>
+<event name="INSTALL_LAB_SHELL_TELEPATHY">
+    <variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SHELL_TELEPATHY</hiddenAug>
+	<hiddenAug>LAB_SHELL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SHELL_SPEED">
+	<text>You are about to install the Dextile Shells modification.
+	[Effects: +50% movement and healing speed, including from their own ability. Radiants will not heal more with their ability.]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Shell crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 35~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SHELL_SPEED"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SHELL_SPEED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SHELL_SPEED</hiddenAug>
+	<hiddenAug>LAB_SHELL_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_GUARDIAN_DEFEND">
+	<text>You are about to install the Homeland Defender modification.
+	[Effects: Shell Guardians take 33% less damage from ALL sources and benefit from 50% ability cooldown reduction while on your own ship]
+	
+	[Warning: This will affect Shell Guardians only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_GUARDIAN_DEFEND"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_GUARDIAN_DEFEND">
+	<hiddenAug>LAB_GUARDIAN_DEFEND</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MECH_REPAIR">
+	<text>You are about to install the Cybernetic Rehabilitation modification.
+	[Effects: Shell Mechanics can repair at 0.75x speed, but their ability cooldown after duration end raises from 2 to 8 seconds]
+	
+	[Warning: This will affect Shell Mechanics only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 5|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-5" max="-5"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MECH_REPAIR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MECH_REPAIR">
+	<hiddenAug>LAB_MECH_REPAIR</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SCIENTIST_DOT">
+	<text>You are about to install the Artificial Radiancy modification.
+	[Effects: Shell Scientists passively damage nearby enemies for 2hp/s but heal 50% slower]
+	
+	[Warning: This will affect Shell Scientists only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SCIENTIST_DOT"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SHELL_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SCIENTIST_DOT">
+	<hiddenAug>LAB_SCIENTIST_DOT</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SHELL</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_LEECH_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_LEECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LEECH_DOOR">
+	<text>You are about to install the Burrows modification.
+	[Effects: +50% movement speed and ignore doors, including lockdowns]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Leech crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~, 3}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="missiles" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LEECH_DOOR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LEECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LEECH_DOOR">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LEECH_DOOR</hiddenAug>
+	<hiddenAug>LAB_LEECH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LEECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LEECH_POWER">
+    <text>You are about to install the High Voltage modification.
+[Effects: Provides 1 bonus power in the occupied system of your ship, but suffers from +50% stun duration, and +33% fire and suffocation damage]
+    
+[Warning: After installing this, you will not be able to install any more primary upgrades for Leech crew. You will not be able to deactivate this mod either.]</text>
+    <choice hidden="true">
+        <text>Install the modification. [Cost: 30~, 2{]</text>
+        <event>
+            <text>You install the modification.</text>
+            <item_modify>
+                <item type="scrap" min="-30" max="-30"/>
+				<item type="fuel" min="-2" max="-2"/>
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_LAB_LEECH_POWER"/>
+            </choice>
+        </event>
+    </choice>
+    <choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_LAB_LEECH_LOAD"/>
+    </choice>
+</event>
+<event name="INSTALL_LAB_LEECH_POWER">
+    <variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LEECH_POWER</hiddenAug>
+	<hiddenAug>LAB_LEECH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LEECH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LEECH_PARASITE">
+	<text>You are about to install the Parasitical Dependencies modification.
+	[Effects: -60 Max Health and 4x less damage by default, but steal 3hp/s from enemy non-Leech crew in the room]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Leech crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 50~, 1|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-50" max="-50"/>
+				<item type="drones" min="-1" max="-1"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LEECH_PARASITE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LEECH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LEECH_PARASITE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LEECH_PARASITE</hiddenAug>
+	<hiddenAug>LAB_LEECH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LEECH</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_LANIUS_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_LANIUS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LANIUS_RUST">
+	<text>You are about to install the Rusting modification.
+	[Effects: Drain oxygen at double speed, but movement speed is halved]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lanius crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~, 4{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-4" max="-4"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LANIUS_RUST"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LANIUS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LANIUS_RUST">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LANIUS_RUST</hiddenAug>
+	<hiddenAug>LAB_LANIUS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LANIUS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LANIUS_METAL">
+	<text>You are about to install the Selective Metalworking modification.
+	[Effects: +50% repair and sabotage speed, -30% combat damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lanius crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 35~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LANIUS_METAL"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LANIUS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LANIUS_METAL">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LANIUS_METAL</hiddenAug>
+	<hiddenAug>LAB_LANIUS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LANIUS</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LANIUS_HEALTH">
+	<text>You are about to install the Experimental Alloy modification.
+	[Effects: +35% Max Health, quartered oxygen drain]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lanius crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_LANIUS_HEALTH" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 30~, 2}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+				<item type="missiles" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LANIUS_HEALTH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_LANIUS_HEALTH" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LANIUS_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LANIUS_HEALTH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LANIUS_HEALTH</hiddenAug>
+	<hiddenAug>LAB_LANIUS_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LANIUS</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_GHOST_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_GHOST_HEALTH">
+	<text>You are about to install the Denser Molecules modification.
+	[Effects: +20 Max Health]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Ghost crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_GHOST_HEALTH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_GHOST_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_GHOST_HEALTH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_GHOST_HEALTH</hiddenAug>
+	<hiddenAug>LAB_GHOST_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_GHOST_FIRE">
+	<text>You are about to install the Chemical Proliferation modification.
+	[Effects: Grants healing from fires; Gouls heal half as fast]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Ghost crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_GHOST_FIRE" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 20~, 2{, 4}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-2" max="-2"/>
+				<item type="missiles" min="-4" max="-4"/>
+				<item type="scrap" min="-20" max="-20"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_GHOST_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_GHOST_FIRE" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_GHOST_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_GHOST_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_GHOST_FIRE</hiddenAug>
+	<hiddenAug>LAB_GHOST_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_GHOST_SPEED">
+	<text>You are about to install the Aerodynamic Gases modification.
+	[Effects: Ghosts gain doubled movement speed, but sabotage systems 25% slower]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Ghost crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 15~, 5{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-5" max="-5"/>
+				<item type="scrap" min="-15" max="-15"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_GHOST_SPEED"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_GHOST_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_GHOST_SPEED">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_GHOST_SPEED</hiddenAug>
+	<hiddenAug>LAB_GHOST_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_VAGABOND_STABLE">
+	<text>You are about to install the Vagabond Stabilizer modification.
+	[Effects: Vagabond abilities will no longer activate periodically, letting you use them on command]
+	
+	[Warning: This will affect Vagabonds (Gouls, Mares, Wraiths, associated Alphas, and Haunts) only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 25~, 4{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="fuel" min="-4" max="-4"/>
+				<item type="scrap" min="-25" max="-25"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_VAGABOND_STABLE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_GHOST_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_VAGABOND_STABLE">
+	<hiddenAug>LAB_VAGABOND_STABLE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_PHANTOM_SABOTAGE">
+	<text>You are about to install the Non-Corporealism modification.
+	[Effects: Phantoms gain a crew ability that lets them temporarily ignore enemy crew to focus on ship repairs or system sabotaging]
+	
+	[Warning: This will affect Phantoms and Alpha Phantoms only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="PHANTOM_NONCORP_CHECK" lvl="2" max_lvl="2" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 50~, 3}]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="missiles" min="-5" max="-5"/>
+				<item type="scrap" min="-50" max="-50"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_PHANTOM_SABOTAGE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="PHANTOM_NONCORP_CHECK" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="PHANTOM_NONCORP_CHECK" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="PHANTOM_NONCORP_CHECK" lvl="3" blue="false" max_group="0" hidden="true" >
+		<text>You cannot install this lab modification, as you still have the external version and need a lab upgrade.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_GHOST_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_PHANTOM_SABOTAGE">
+	<hiddenAug>LAB_PHANTOM_SABOTAGE</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_GHOST</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_MORPH_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_MORPH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MORPH_FIRE">
+	<text>You are about to install the Neoprene Membrane modification.
+	[Effects: Exchange suffocation immunity for fire immunity]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Morph crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~, 2{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+				<item type="fuel" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MORPH_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MORPH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MORPH_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MORPH_FIRE</hiddenAug>
+	<hiddenAug>LAB_MORPH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MORPH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MORPH_DOOR">
+	<text>You are about to install the Elastic Surface modification.
+	[Effects: +60% movement speed and ignore doors, including lockdowns]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Morph crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_MORPH_DOOR" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 25~, 2{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MORPH_DOOR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_MORPH_DOOR" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MORPH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MORPH_DOOR">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MORPH_DOOR</hiddenAug>
+	<hiddenAug>LAB_MORPH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MORPH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_MORPH_HEALTH">
+	<text>You are about to install the Hulking Mass modification.
+	[Effects: +50% Max Health, -50% movement speed]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Morph crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_MORPH_HEALTH" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 35~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_MORPH_HEALTH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_MORPH_HEALTH" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MORPH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_MORPH_HEALTH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_MORPH_HEALTH</hiddenAug>
+	<hiddenAug>LAB_MORPH_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MORPH</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_TECHNO_BAY">
+	<text>You are about to install the Robotic Mimickry modification.
+	[Effects: Technopaths heal for 6.4hp/s in your Drone Control system while it is powered]
+	
+	[Warning: This will affect Technopath Crew only. You will be able to install other secondary mods and primary mods afterwards.]</text>
+	<choice hidden="true" req="LAB_UPGRADE" lvl="1" max_group="0" blue="false">
+		<text>Install the modification. [Cost: 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_TECHNO_BAY"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="LAB_UPGRADE" lvl="0" max_group="0" blue="false" hidden="true">
+		<text>You must have the lab upgrade for this modification.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_MORPH_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_TECHNO_BAY">
+	<hiddenAug>LAB_TECHNO_BAY</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_MORPH</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_SPIDER_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_SPIDER</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SPIDER_WEBS">
+	<text>You are about to install the Webbing modification.
+	[Effects: Non-spider crew in the same room (friend or foe) lose 50% movement speed]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Spider crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_SPIDER_WEBS" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 55~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-55" max="-55"/>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SPIDER_WEBS"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_SPIDER_WEBS" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SPIDER_WEBS">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SPIDER_WEBS</hiddenAug>
+	<hiddenAug>LAB_SPIDER_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SPIDER</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SPIDER_SILK">
+	<text>You are about to install the Silk Touch modification.
+	[Effects: Tripled repair speed, -25% combat damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Spider crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_SPIDER_SILK" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 25~, 3{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SPIDER_SILK"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_SPIDER_SILK" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SPIDER_SILK">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SPIDER_SILK</hiddenAug>
+	<hiddenAug>LAB_SPIDER_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SPIDER</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_SPIDER_PREDATOR">
+	<text>You are about to install the Predatory Instincts modification.
+	[Effects: Lose the ability to repair or man systems, +50% combat damage and movement speed]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Spider crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 70~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-70" max="-70"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_SPIDER_PREDATOR"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_SPIDER_PREDATOR">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_SPIDER_PREDATOR</hiddenAug>
+	<hiddenAug>LAB_SPIDER_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_SPIDER</loadEvent>
+</event>
+
+<event name="STORAGE_CHECK_LAB_HATCH_EVOLVE">
+	<text>This action will take 1{ and will replace your Hatchling with a Spider.
+
+50 Health -> 85 Health 
+0.1x repair -> 0.25x repair
+1.7x damage -> 2.3x damage 
+2.2x movement speed -> 1.6x movement speed
+3x healing speed -> 2x healing speed
+Control duration 6 seconds -> 12 seconds</text>
+	<choice hidden="true">
+		<text>Do it.</text>
+		<event>
+			<text>Your spider undergoes the transformation...</text>
+			<item_modify>
+				<item type="fuel" min="-1" max="-1"/>
+			</item_modify>
+			<transformRace class="spider_hatch">spider</transformRace>
+			<choice><text>Continue...</text><event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/></choice>
+		</event>
+	</choice>
+	<choice><text>Nevermind, do something else.</text><event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/></choice>
+</event>
+<event name="STORAGE_CHECK_LAB_SPIDER_EVOLVE">
+	<text>This action will take 1{ and will replace your Spider with a Weaver.
+
+85 Health -> 95 Health 
+0.25x repair -> 1.5x repair speed 
+2.3x damage -> 2.0x damage 
+1.6x move speed -> 0.8x movement speed
+Control duration 12 seconds -> 15 seconds</text>
+	<choice hidden="true">
+		<text>Do it.</text>
+		<event>
+			<text>Your spider undergoes the transformation...</text>
+			<item_modify>
+				<item type="fuel" min="-1" max="-1"/>
+			</item_modify>
+			<transformRace class="spider">spider_weaver</transformRace>
+			<choice><text>Continue...</text><event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/></choice>
+		</event>
+	</choice>
+	<choice><text>Nevermind, do something else.</text><event load="STORAGE_CHECK_LAB_SPIDER_LOAD"/></choice>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_PONY_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_PONY</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_PONY_TAME">
+    <text>This action will take 3| to perform.
+
+Can be fully controlled 
+No repairs -> 0.3x repair speed 
+No firefighting -> 2.0x extinguishing speed
+3.0x movement speed -> 3.2x movement speed
+1.2x damage -> 1.4x damage</text>
+    <choice hidden="true">
+        <text>Do it.</text>
+        <event>
+            <text>You start training the horse...</text>
+            <item_modify>
+                <item type="drones" min="-3" max="-3"/>
+            </item_modify>
+            <transformRace class="pony">pony_tamed</transformRace>
+        </event>
+    </choice>
+    <choice><text>Nevermind, do something else.</text><event load="STORAGE_CHECK_LAB_PONY_LOAD"/></choice>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_LIZARD_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_LIZARD</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LIZARD_STRENGTH">
+	<text>You are about to install the Together Strong modification.
+	[Effects: +10% combat damage and repair speed for each allied Lizard in the room]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lizard crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 40~]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LIZARD_STRENGTH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LIZARD_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LIZARD_STRENGTH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LIZARD_STRENGTH</hiddenAug>
+	<hiddenAug>LAB_LIZARD_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LIZARD</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LIZARD_TECH">
+	<text>You are about to install the Technophobia modification.
+	[Effects: Gain double sabotage speed, double combat damage when in a room with hostile drones, and increased movement speed that scales with the strength of the enemy Shields]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lizard crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_LIZARD_TECH" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 40~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LIZARD_TECH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_LIZARD_TECH" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LIZARD_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LIZARD_TECH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LIZARD_TECH</hiddenAug>
+	<hiddenAug>LAB_LIZARD_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LIZARD</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_LIZARD_FIRE">
+	<text>You are about to install the Cold Blooded modification.
+	[Effects: Grants fire immunity]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Lizard crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 40~, 4{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="fuel" min="-4" max="-4"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_LIZARD_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_LIZARD_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_LIZARD_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_LIZARD_FIRE</hiddenAug>
+	<hiddenAug>LAB_LIZARD_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_LIZARD</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_ANCIENT_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_ANCIENT</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ANCIENT_MORTAL">
+	<text>You are about to install the Mortality Initiatives modification.
+	[Effects: Lose fire and suffocation immunity in exchange for +50 Max Health and 25% more combat damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Obelisk crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 40~, 2{ 2|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-40" max="-40"/>
+				<item type="fuel" min="-2" max="-2"/>
+				<item type="drones" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ANCIENT_MORTAL"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ANCIENT_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ANCIENT_MORTAL">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ANCIENT_MORTAL</hiddenAug>
+	<hiddenAug>LAB_ANCIENT_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ANCIENT</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ANCIENT_NEURAL">
+	<text>You are about to install the Advanced Neural Complex modification.
+	[Effects: Reveal adjacent rooms, resist Mind Control and stuns]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Obelisk crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 25~, 3|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-25" max="-25"/>
+				<item type="drones" min="-3" max="-3"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ANCIENT_NEURAL"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ANCIENT_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ANCIENT_NEURAL">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ANCIENT_NEURAL</hiddenAug>
+	<hiddenAug>LAB_ANCIENT_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ANCIENT</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_ANCIENT_ONEPUNCH">
+	<text>You are about to install the Equalizer modification.
+	[Effects: Quintuples combat damage, but all other enemy crew in the room also gain tripled combat damage]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Obelisk crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true" req="EX_LAB_ANCIENT_ONEPUNCH" lvl="0" blue="false" max_group="0">
+		<text>Install the modification. [Cost: 35~, 4}, 4|]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+				<item type="missiles" min="-4" max="-4"/>
+				<item type="drones" min="-4" max="-4"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_ANCIENT_ONEPUNCH"/>
+			</choice>
+		</event>
+	</choice>
+	<choice hidden="true" req="EX_LAB_ANCIENT_ONEPUNCH" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_ANCIENT_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_ANCIENT_ONEPUNCH">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_ANCIENT_ONEPUNCH</hiddenAug>
+	<hiddenAug>LAB_ANCIENT_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_ANCIENT</loadEvent>
+</event>
+
+
+
+
+<event name="STORAGE_CHECK_LAB_COGNITIVE_LOAD">
+	<loadEvent>STORAGE_CHECK_LAB_COGNITIVE</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_COGNITIVE_RAGE">
+    <text>You are about to install the Rage Mode modification.
+	[Effects: While in Liberated mode, ignore doors and drain 1 power and 3oxy/s on the enemy ship, +2hp/s to passive health regen]
+    
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Cognitive crew. You will not be able to deactivate this mod either.]</text>
+    <choice hidden="true" req="EX_LAB_COGNITIVE_RAGE" lvl="0" blue="false" max_group="0">
+        <text>Install the modification. [Cost: 40~, 4}]</text>
+        <event>
+            <text>You install the modification.</text>
+            <item_modify>
+                <item type="scrap" min="-40" max="-40"/>
+                <item type="missiles" min="-4" max="-4"/>
+            </item_modify>
+            <choice hidden="true">
+                <text>Continue...</text>
+                <event load="INSTALL_LAB_COGNITIVE_RAGE"/>
+            </choice>
+        </event>
+    </choice>
+	<choice hidden="true" req="EX_LAB_COGNITIVE_RAGE" lvl="1" blue="false" max_group="0">
+		<text>You cannot install this lab modification, as you still have the external version.</text>
+		<event load="OPTION_INVALID"/>
+	</choice>
+    <choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+        <text>Nevermind.</text>
+        <event load="STORAGE_CHECK_LAB_COGNITIVE_LOAD"/>
+    </choice>
+</event>
+<event name="INSTALL_LAB_COGNITIVE_RAGE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_COGNITIVE_RAGE</hiddenAug>
+	<hiddenAug>LAB_COGNITIVE_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_COGNITIVE</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_COGNITIVE_FIRE">
+	<text>You are about to install the Hazard-proof Systems modification.
+	[Effects: Grants fire and stun immunity, Toggle cooldown is reduced by 50%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Cognitive crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 30~, 2{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-30" max="-30"/>
+				<item type="fuel" min="-2" max="-2"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_COGNITIVE_FIRE"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_COGNITIVE_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_COGNITIVE_FIRE">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_COGNITIVE_FIRE</hiddenAug>
+	<hiddenAug>LAB_COGNITIVE_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_COGNITIVE</loadEvent>
+</event>
+<event name="STORAGE_CHECK_LAB_COGNITIVE_POWER">
+	<text>You are about to install the Mobile Batteries modification.
+	[Effects: While in Liberated mode, +1 power in the occupied system and deal 3hp/s to enemies, Toggle cooldown is increased by 10%]
+	
+	[Warning: After installing this, you will not be able to install any more primary upgrades for Cognitive crew. You will not be able to deactivate this mod either.]</text>
+	<choice hidden="true">
+		<text>Install the modification. [Cost: 35~, 4{]</text>
+		<event>
+			<text>You install the modification.</text>
+			<item_modify>
+				<item type="scrap" min="-35" max="-35"/>
+				<item type="fuel" min="-4" max="-4"/>
+			</item_modify>
+			<choice hidden="true">
+				<text>Continue...</text>
+				<event load="INSTALL_LAB_COGNITIVE_POWER"/>
+			</choice>
+		</event>
+	</choice>
+	<choice req="pilot" lvl="1" max_group="1" blue="false" hidden="true">
+		<text>Nevermind.</text>
+		<event load="STORAGE_CHECK_LAB_COGNITIVE_LOAD"/>
+	</choice>
+</event>
+<event name="INSTALL_LAB_COGNITIVE_POWER">
+	<variable name="loc_lab_upgrades" op="add" val="1"/>
+	<hiddenAug>LAB_COGNITIVE_POWER</hiddenAug>
+	<hiddenAug>LAB_COGNITIVE_INSTALLED</hiddenAug>
+	<loadEvent>STORAGE_CHECK_LAB_COGNITIVE</loadEvent>
+</event>
+
